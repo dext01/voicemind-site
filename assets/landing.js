@@ -39,8 +39,11 @@
   fetch('/download/latest.json', { cache: 'no-cache' })
     .then(response => { if (!response.ok) throw new Error('Release unavailable'); return response.json(); })
     .then(release => {
-      // Only use a local APK path supplied by the existing release manifest.
-      if (!/^\/download\/[a-zA-Z0-9._-]+\.apk$/.test(release.file)) throw new Error('Invalid APK path');
+      if (!/^[0-9A-Za-z.-]+$/.test(release.version)) throw new Error('Invalid version');
+      const expected = 'https://github.com/dext01/voicemind-site/releases/download/v' +
+        release.version + '/VoiceMind-' + release.version + '.apk';
+      if (release.file !== expected || !Number.isSafeInteger(release.size) || release.size <= 0 ||
+          !/^[a-f0-9]{64}$/.test(release.sha256)) throw new Error('Invalid APK metadata');
       const button = document.getElementById('apkBtn');
       button.href = release.file;
       button.setAttribute('download', '');
@@ -48,6 +51,6 @@
       document.getElementById('apkMeta').textContent = Math.round(release.size / 1e6) + ' МБ · ' + release.date;
       document.getElementById('apkSha').textContent = release.sha256;
     }).catch(() => {
-      document.getElementById('apkMeta').textContent = 'Уточните доступность сборки в Telegram проекта.';
+      // The HTML already contains the verified release link and checksum.
     });
 })();
