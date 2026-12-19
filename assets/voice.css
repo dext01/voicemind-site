@@ -218,7 +218,7 @@ h2{font-size:clamp(48px,5.4vw,108px);font-weight:480;letter-spacing:-.064em;line
  .brand{margin-bottom:16px}.record{padding:14px 0}
  .record small{font-size:11px}
  .phone .trace{height:24px;gap:1px}
- .guide{left:-9%;width:41%;bottom:29%}
+ .guide{left:-6.6%;width:40%;bottom:29%}
 }
 
 .launch h2{max-width:7.3em}
@@ -233,3 +233,12 @@ h2{font-size:clamp(48px,5.4vw,108px);font-weight:480;letter-spacing:-.064em;line
 .copied{position:absolute;top:100%;left:0;margin:0}
 @media(max-width:900px){.enquiry{width:min(100%,400px)}}
 @media(max-width:360px){.address{font-size:15px;gap:4px}}
+
+/* Echo follows the playback head on the phone. The original poster is the no-WebGL state. */
+.guide canvas{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none;opacity:0}
+.guide.loaded canvas{opacity:1}
+.guide.loaded img{visibility:hidden}
+.guide.loaded:before{bottom:4%;opacity:calc(.94 - .53 * var(--air,0));transform:scaleX(calc(1 - .32 * var(--air,0)))}
+.phone .trace.playing{position:relative}
+.phone .trace.playing:after{content:"";position:absolute;left:var(--play,0%);height:148%;width:2px;background:#ffddbb;border-radius:4px;box-shadow:0 0 8px #ff773f96}
+@media(prefers-reduced-motion:reduce){.guide:is(:hover,:focus-visible) img{transform:rotate(-9deg)}}

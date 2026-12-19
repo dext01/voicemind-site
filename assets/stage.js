@@ -162,9 +162,85 @@ export function stage(reduce, play) {
   document.documentElement.classList.add('enhanced');
   request();
   if(navigator.connection?.saveData)return;
-  Promise.all([import('./vm/recorder.js?v=7'),document.fonts.load('500 16px Onest','VoiceMind')]).then(([lib])=>{
+  Promise.all([import('./vm/recorder.js?v=9'),document.fonts.load('500 16px Onest','VoiceMind')]).then(([lib])=>{
+    phoneScene(lib,reduce);
     main=lib.createRecorder(product,()=>product.classList.add('loaded'));
     resize();
     pet=lib.makeEcho(echo,()=>echo.classList.add('loaded'));
   }).catch(()=>request());
+}
+
+// The lower scene sleeps independently of the recorder, including while its section is offscreen.
+function phoneScene(lib,reduce){
+  const button=document.querySelector('#guide');
+  const scene=button.closest('.phone-scene');
+  const track=scene.querySelector('.trace');
+  const bars=[...track.children];
+  const activeBars=new Set();
+  let actor,visible=false,raf=0,prev=0,t=0,mx=0,my=0,x=0,y=0,interest=0,until=-1,waved=-10;
+  let entered=false,dirty=true;
+  const awake=()=>visible&&!reduce.matches&&!document.hidden;
+  function refresh(){
+    if(!awake()){
+      if(raf)cancelAnimationFrame(raf);
+      raf=prev=0;
+      if(reduce.matches){
+        button.classList.remove('loaded');
+        track.classList.remove('playing');
+        button.style.removeProperty('--air');
+        for(const b of bars)b.style.transform='';
+      }
+      return;
+    }
+    if(!actor){
+      actor=lib.makeEcho(button,()=>button.classList.add('loaded'));
+      if(!actor)return;
+    }
+    button.classList.add('loaded');
+    track.classList.add('playing');
+    if(!raf)raf=requestAnimationFrame(draw);
+  }
+  function draw(now){
+    raf=0;
+    if(!awake())return;
+    if(dirty){actor.resize();dirty=false}
+    const dt=prev?Math.min(.055,(now-prev)/1000):1/60;
+    t+=dt;prev=now;
+    const k=1-Math.exp(-9*dt);
+    interest+=((entered||t<until?1:0)-interest)*k;
+    x+=(mx-x)*k;y+=(my-y)*k;
+    const beat=t*4*Math.PI;
+    actor.perform(t,beat,x,y,interest,t-waved);
+    const cursor=(t%4)/4;
+    track.style.setProperty('--play',(cursor*100).toFixed(2)+'%');
+    const center=Math.round(cursor*(bars.length-1));
+    for(const i of activeBars){
+      if(Math.abs(i-center)>6){bars[i].style.transform='';activeBars.delete(i)}
+    }
+    for(let i=Math.max(0,center-6);i<=Math.min(bars.length-1,center+6);i++){
+      const distance=Math.abs(i-center);
+      const scale=1+.64*(1-distance/6)*(.62+.38*Math.cos(beat-.48*distance));
+      bars[i].style.transform='scaleY('+scale.toFixed(3)+')';
+      activeBars.add(i);
+    }
+    raf=requestAnimationFrame(draw);
+  }
+  scene.addEventListener('pointermove',e=>{
+    if(!awake()||e.pointerType==='touch')return;
+    const rect=button.getBoundingClientRect();
+    mx=Math.tanh(2.4*((e.clientX-rect.left)/rect.width-.5));
+    my=Math.tanh(2.4*((e.clientY-rect.top)/rect.height-.5));
+    until=t+1.4;
+  });
+  const greet=()=>{entered=true;if(t-waved>1.65)waved=t};
+  button.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')greet()});
+  button.addEventListener('focus',greet);
+  for(const name of ['pointerleave','blur'])button.addEventListener(name,()=>{entered=false;until=t+.25});
+  addEventListener('resize',()=>{dirty=true});
+  document.addEventListener('visibilitychange',refresh);
+  reduce.addEventListener('change',refresh);
+  if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{
+    visible=entry.isIntersecting;refresh();
+  },{threshold:.05}).observe(button);
+  else {visible=true;refresh()}
 }
