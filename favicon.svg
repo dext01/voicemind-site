@@ -1,4 +1,42 @@
-<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
- <rect width="64" height="64" fill="#0c0c16" rx="16"/>
- <path transform="translate(7 7) scale(1.2)" d="M3 18v7m6-12v16m6-21v24m6-14v18m6-26v19m6-24v18m6-10v5" stroke="#ff7647" stroke-linecap="round" stroke-width="4.5" fill="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+  <title>Эхо · VoiceMind</title>
+  <defs>
+    <linearGradient id="band" x2="0" y2="1">
+      <stop stop-color="#ff9952"/><stop offset=".42" stop-color="#ff6d26"/><stop offset="1" stop-color="#ed4610"/>
+    </linearGradient>
+    <linearGradient id="cup" x2=".2" y2="1">
+      <stop stop-color="#ffaf62"/><stop offset=".32" stop-color="#ff7b32"/><stop offset=".8" stop-color="#ff5c17"/><stop offset="1" stop-color="#e63609"/>
+    </linearGradient>
+    <radialGradient id="fur" cx=".54" cy=".47" r=".62">
+      <stop stop-color="#050913"/><stop offset=".56" stop-color="#0b1120"/><stop offset=".85" stop-color="#2b4265"/><stop offset="1" stop-color="#557bb1"/>
+    </radialGradient>
+    <radialGradient id="eye" cx=".47" cy=".3" r=".73">
+      <stop offset=".53" stop-color="#fff"/><stop offset=".85" stop-color="#f0f7ff"/><stop offset="1" stop-color="#bbd3f0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="60" cy="59" rx="49" ry="48" fill="#121a2d"/>
+  <path d="M10 62C10-7 110-7 110 62" fill="none" stroke="#131a2b" stroke-width="14"/>
+  <path d="M10 60C10-8 110-8 110 60" fill="none" stroke="url(#band)" stroke-width="9"/>
+  <path d="M17 51H103V84H17Z" fill="#060911" stroke="#060911" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M15 66C15 40 34 21 59 21C86 21 105 40 105 66L107 76L103 74Q102 85 98 90L100 91Q88 106 75 108L77 110Q61 116 44 110L46 108Q29 104 20 91L22 90Q17 84 17 74L13 76Z" fill="url(#fur)"/>
+  <path d="M61 35C51 32 41 17 47 16C51 15 57 20 59 24C61 16 69 11 70 17C71 25 64 33 61 35Z" fill="#10192a"/>
+  <g fill="url(#cup)">
+    <path d="M17 45C4 44 1 57 1 68C1 83 7 92 18 91Q24 90 22 82Q17 68 21 53Q23 46 17 45Z"/>
+    <path d="M103 45C116 44 119 57 119 68C119 83 113 92 102 91Q96 90 98 82Q103 68 99 53Q97 46 103 45Z"/>
+  </g>
+  <path d="M14 51Q7 66 13 84M106 51Q113 66 107 84" stroke="#c93b0c" stroke-opacity=".62" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <g transform="rotate(-6 60 65)">
+    <g fill="url(#eye)">
+      <ellipse cx="42" cy="65" rx="16.5" ry="22"/>
+      <ellipse cx="79" cy="65" rx="16.5" ry="22"/>
+    </g>
+    <g fill="#070c18">
+      <ellipse cx="46" cy="62.6" rx="10.9" ry="14.8"/>
+      <ellipse cx="81" cy="62.6" rx="10.9" ry="14.8"/>
+    </g>
+    <g fill="#fff">
+      <circle cx="42" cy="56.4" r="4.3"/><circle cx="50.7" cy="61.4" r="1.85"/>
+      <circle cx="77" cy="56.4" r="4.3"/><circle cx="85.7" cy="61.4" r="1.85"/>
+    </g>
+  </g>
 </svg>

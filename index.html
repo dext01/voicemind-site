@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=10">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=10">
   <title>VoiceMind — носимый диктофон с ИИ и расшифровкой речи для Android</title>
   <meta name="description" content="Записывайте встречи и интервью с VoiceMind. Получайте текст, цитаты и заметки на Android без интернета. Оставьте заявку на покупку диктофона и приложения для Android.">
   <meta name="theme-color" content="#08090e">
@@ -13,24 +15,22 @@
   <meta property="og:title" content="VoiceMind — голос в текст">
   <meta property="og:description" content="Носимый диктофон и приложение для Android. Запись, расшифровка и поиск без интернета.">
   <meta property="og:image" content="https://voice-mind.ru/assets/vm/share.jpg">
+  <meta property="og:image:alt" content="Эхо в оранжевых наушниках и носимый диктофон VoiceMind">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/onest-cyrillic-wght-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/onest-latin-wght-normal.woff2" crossorigin>
   <link rel="preload" as="image" href="/assets/vm/grooves.webp">
   <link rel="stylesheet" href="/assets/fonts.css?v=4">
-  <link rel="stylesheet" href="/assets/voice.css?v=9">
+  <link rel="stylesheet" href="/assets/voice.css?v=10">
   <script type="application/ld+json">
     {"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://voice-mind.ru/#company","name":"VoiceMind","legalName":"ООО «ВОЙСМАЙНД»","url":"https://voice-mind.ru/","taxID":"5404964458","email":"helpvoicemind@gmail.com","sameAs":["https://t.me/IVoiceMind"],"logo":"https://voice-mind.ru/favicon.svg"},{"@type":"WebSite","url":"https://voice-mind.ru/","name":"VoiceMind","inLanguage":"ru-RU","publisher":{"@id":"https://voice-mind.ru/#company"}},{"@type":"Product","name":"Носимый диктофон VoiceMind","description":"Прототип диктофона с передачей записи по Bluetooth и локальным распознаванием русской речи на Android. На изображении показан концепт корпуса.","brand":{"@type":"Brand","name":"VoiceMind"},"image":"https://voice-mind.ru/assets/vm/share.jpg","manufacturer":{"@id":"https://voice-mind.ru/#company"}}]}
   </script>
-  <script src="/assets/voice.js?v=9" type="module"></script>
+  <script src="/assets/voice.js?v=10" type="module"></script>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <symbol id="mark" viewBox="0 0 42 42"><path d="M3 18v7m6-12v16m6-21v24m6-14v18m6-26v19m6-24v18m6-10v5" stroke="currentColor" stroke-linecap="round" stroke-width="4.5" fill="none"/></symbol>
   <symbol id="arr" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
   <symbol id="go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
   <symbol id="play" viewBox="0 0 24 24"><path d="M6.4 4.6q0-1.5 1.35-.72l12.3 7.34q1.2.8 0 1.56l-12.3 7.34q-1.35.76-1.35-.72z" stroke="none" fill="currentColor"/></symbol>
@@ -40,7 +40,7 @@
 <a class="skip" href="#main">К содержанию</a>
 <header class="header">
   <div class="shell bar">
-    <a class="logo" href="#main" aria-label="VoiceMind, на главную"><svg><use href="#mark"/></svg>VoiceMind</a>
+    <a class="logo" href="#main" aria-label="VoiceMind, на главную"><img class="echo-mark" src="/favicon.svg?v=10" width="40" height="40" alt="">VoiceMind</a>
     <nav id="menu" aria-label="Основное меню">
       <a href="#how">Как работает</a><a href="#device">Устройство</a><a href="#app">Приложение</a><a href="#faq">Вопросы</a>
     </nav>
@@ -95,7 +95,7 @@
     </div>
     <div class="demo reveal" id="demo">
       <div class="note">
-        <div class="notebar"><span><svg><use href="#mark"/></svg> VoiceMind</span>Демо без звука</div>
+        <div class="notebar"><span><img class="echo-mark" src="/favicon.svg?v=10" width="40" height="40" alt=""> VoiceMind</span>Демо без звука</div>
         <h3>Встреча команды</h3>
         <div class="tape">
           <button type="button" id="animate" aria-label="Запустить демо"><svg><use href="#play"/></svg></button>
@@ -150,7 +150,7 @@
         </button>
         <div class="phone" role="img" aria-label="Пример списка записей VoiceMind на Android">
           <div class="earpiece"></div>
-          <div class="brand"><svg><use href="#mark"/></svg> VoiceMind</div>
+          <div class="brand"><img class="echo-mark" src="/favicon.svg?v=10" width="40" height="40" alt=""> VoiceMind</div>
           <span>Мои записи</span>
           <div class="record"><b>Встреча команды</b><small>Сегодня &nbsp; · &nbsp; 09:42</small><div class="trace"></div></div>
           <div class="record"><b>Интервью с дизайнером</b><small>Вчера &nbsp; · &nbsp; 16:20</small></div>
@@ -190,7 +190,7 @@
 </main>
 <footer class="shell foot">
   <div class="foot-main">
-    <a class="logo" href="#main"><svg><use href="#mark"/></svg>VoiceMind</a>
+    <a class="logo" href="#main"><img class="echo-mark" src="/favicon.svg?v=10" width="40" height="40" alt="">VoiceMind</a>
     <a href="#app">Приложение</a><a href="/privacy.html">Конфиденциальность</a>
     <a class="link" href="https://t.me/IVoiceMind">Telegram <svg><use href="#go"/></svg></a>
     <a href="#main" class="up" aria-label="Наверх"><svg><use href="#arr"/></svg></a>

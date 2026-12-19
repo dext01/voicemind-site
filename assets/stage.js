@@ -162,7 +162,7 @@ export function stage(reduce, play) {
   document.documentElement.classList.add('enhanced');
   request();
   if(navigator.connection?.saveData)return;
-  Promise.all([import('./vm/recorder.js?v=9'),document.fonts.load('500 16px Onest','VoiceMind')]).then(([lib])=>{
+  Promise.all([import('./vm/recorder.js?v=10'),document.fonts.load('500 16px Onest','VoiceMind')]).then(([lib])=>{
     phoneScene(lib,reduce);
     main=lib.createRecorder(product,()=>product.classList.add('loaded'));
     resize();

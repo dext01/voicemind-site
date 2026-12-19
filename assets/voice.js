@@ -1,4 +1,4 @@
-import {stage} from './stage.js?v=9';
+import {stage} from './stage.js?v=10';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const header=$('.header'), burger=$('.burger');
