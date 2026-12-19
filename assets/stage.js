@@ -19,9 +19,22 @@ export function stage(reduce, play) {
   const clamp=(x,min=0,max=1)=>Math.max(min,Math.min(max,x));
   const ease=n=>{n=clamp(n);return n*n*(3-2*n)};
   const follow=(x,to,damping,dt)=>x+(to-x)*(-Math.expm1(-damping*dt));
+  // Exact critically damped step. Reversing the pointer preserves velocity at any frame rate.
+  function axis(omega,rest=0){
+    let position=rest,velocity=0;
+    return (goal,seconds)=>{
+      if(!seconds){velocity=0;return position=rest}
+      const delta=position-goal,slope=velocity+omega*delta,decay=Math.exp(-omega*seconds);
+      position=goal+(delta+slope*seconds)*decay;
+      velocity=(velocity-omega*slope*seconds)*decay;
+      return position;
+    };
+  }
+  const tiltX=axis(14),tiltY=axis(14),lookX=axis(19,-.64),lookY=axis(19,-.22),interest=axis(14);
+  let pointer=false,px=0,py=0,ex=0,ey=0,radius=1;
   let main,pet,drag=null,dt=0,last=0,t=0,frame=0,visible=true,dirty=true;
-  let target=0,yaw=0,velocity=0,spin=0,speed=0,view=0,hover=0,jumped=-5;
-  let x=0,y=0,mx=0,my=0,focus=0,tour=0,prev=-1,extent=0,mobile=false;
+  let target=0,yaw=0,velocity=0,spin=0,speed=0,view=0,jumped=-5;
+  let tour=0,prev=-1,extent=0,mobile=false;
   const photos=['front','angle','rear'],angles=[0,1.5,Math.PI],circle=Math.PI*2;
   const nearest=(a,b)=>a+Math.round((b-a)/circle)*circle;
   const pose=()=>{
@@ -69,14 +82,16 @@ export function stage(reduce, play) {
     view=pose();request();
   }
   product.onlostpointercapture=product.onpointercancel=product.onpointerup=release;
-  pin.addEventListener('pointermove',e=>{
-    if(reduce.matches||e.pointerType==='touch'||drag)return;
-    mx=clamp((e.clientX/innerWidth-.55)*2.25,-1,1);
-    my=clamp((e.clientY/innerHeight-.5)*2,-1,1);request();
-  });
-  pin.onpointerleave=()=>{mx=my=0};
-  echo.onpointerenter=()=>{hover=1;request()};
-  echo.onpointerleave=()=>{hover=0;request()};
+  // The fixed header and the hero share a single pointer plane. No per-event layout reads.
+  addEventListener('pointermove',e=>{
+    if(reduce.matches||e.pointerType==='touch'||!e.isPrimary||!visible)return;
+    pointer=true;px=e.clientX;py=e.clientY;
+    request();
+  },{passive:true});
+  function rest(){pointer=false;request()}
+  document.documentElement.addEventListener('pointerleave',rest);
+  addEventListener('blur',rest);
+  reduce.addEventListener('change',rest);
   function greet(open){
     echo.setAttribute('aria-expanded',open?'true':'false');
     talk.hidden=!open;
@@ -118,16 +133,26 @@ export function stage(reduce, play) {
     if(dirty){
       mobile=innerWidth<=900;
       extent=hero.offsetHeight-pin.offsetHeight;
+      const face=echo.getBoundingClientRect();
+      ex=face.left+face.width*(.5-.24*ease(tour/.84));
+      ey=face.top+face.height*.56;
+      radius=Math.max(150,face.width*.65);
       main?.resize();pet?.resize();prev=-1;dirty=false;
     }
     const scrolled=extent>0?clamp(scrollY/extent):0;
     tour=fixed?0:follow(tour,scrolled,24,dt);
     if(Math.abs(tour-scrolled)<.0004)tour=scrolled;
     project(tour);
-    if(fixed){x=y=spin=focus=velocity=0;yaw=target}
+    const seconds=fixed?0:dt;
+    const parallax=pointer&&!drag;
+    const x=tiltX(parallax?Math.tanh((px/innerWidth-.54)*2.65):0,seconds);
+    const y=tiltY(parallax?Math.tanh((py/innerHeight-.5)*2.45):0,seconds);
+    const dx=(px-ex)/radius,dy=(py-ey)/radius;
+    const gazeX=lookX(pointer?Math.tanh(dx):-.64,seconds);
+    const gazeY=lookY(pointer?Math.tanh(dy):-.22,seconds);
+    const focus=interest(!talk.hidden?1:pointer?Math.exp(-1.6*(dx*dx+dy*dy)):0,seconds);
+    if(fixed){spin=velocity=0;yaw=target}
     else {
-      x=follow(x,mx,5,dt);y=follow(y,my,5,dt);
-      focus=follow(focus,talk.hidden?hover:1,9,dt);
       if(!drag&&Math.abs(spin)>.015){
         const loss=Math.exp(-6.7*dt);
         target+=spin*(1-loss)/6.7;spin*=loss;view=pose();
@@ -148,12 +173,12 @@ export function stage(reduce, play) {
     main?.render(t,x,y,angle,1,zoom);
     if(tour<.37&&pet){
       const jump=fixed?0:Math.sin(Math.PI*clamp((t-jumped)/.59))**1.6;
-      pet.render(t,x,y,jump,focus);
+      pet.render(t,gazeX,gazeY,jump,focus);
     }
     if(!fixed&&(main||pet||tour!==scrolled))request();
   }
   if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{
-    visible=entry.isIntersecting;last=0;request();
+    visible=entry.isIntersecting;if(!visible)pointer=false;last=0;request();
   }).observe(hero);
   function resize(){dirty=true;request()}
   addEventListener('scroll',request,{passive:true});
@@ -162,7 +187,7 @@ export function stage(reduce, play) {
   document.documentElement.classList.add('enhanced');
   request();
   if(navigator.connection?.saveData)return;
-  Promise.all([import('./vm/recorder.js?v=10'),document.fonts.load('500 16px Onest','VoiceMind')]).then(([lib])=>{
+  Promise.all([import('./vm/recorder.js?v=11'),document.fonts.load('500 16px Onest','VoiceMind')]).then(([lib])=>{
     phoneScene(lib,reduce);
     main=lib.createRecorder(product,()=>product.classList.add('loaded'));
     resize();

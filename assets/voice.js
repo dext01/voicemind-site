@@ -1,7 +1,16 @@
-import {stage} from './stage.js?v=10';
+import {stage} from './stage.js?v=11';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const header=$('.header'), burger=$('.burger');
+// Use the stationary link, not the bouncing portrait, as the pointer reference.
+const brand=header.querySelector('.logo'),mark=brand.querySelector('.echo-mark');
+brand.addEventListener('pointermove',e=>{
+  if(reduce.matches||e.pointerType==='touch')return;
+  const r=brand.getBoundingClientRect(),size=mark.clientWidth;
+  const horizontal=(e.clientX-r.left)/size-.5,vertical=(e.clientY-r.top)/r.height-.5;
+  mark.style.setProperty('--eye-x',(-2.2+3.45*Math.tanh(3*horizontal)).toFixed(2)+'px');
+  mark.style.setProperty('--eye-y',(1.1+4.4*Math.tanh(3*vertical)).toFixed(2)+'px');
+},{passive:true});
 function menu(open) {
   burger.setAttribute('aria-expanded',String(open));
   header.classList.toggle('open',open);
