@@ -1,0 +1,16 @@
+.wrap{width:min(100% - 2*var(--pad),1150px);margin:auto}
+.top{background:#0a0b12ed;backdrop-filter:blur(24px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:1}
+.top__row{display:flex;justify-content:space-between;align-items:center;height:78px;gap:15px}
+.status{font-size:14px;padding:10px 17px;border:1px solid #ffffff54;border-radius:40px}
+.doc,.section{padding:85px 0 110px;background:radial-gradient(ellipse 80% 380px at 76% 0%,#26213e,transparent)}
+.doc__body{max-width:800px;overflow-wrap:anywhere}.doc .num,.section .num{color:#ffa485;font-size:13px;text-transform:uppercase;letter-spacing:.12em}
+.doc h1,.statement__big{font-size:clamp(30px,5.85vw,76px);line-height:1.08;letter-spacing:-.063em;margin:24px 0 30px}
+.doc h1 em,.statement__big em{color:#ffb79c}
+.doc h2{margin:50px 0 18px;border-top:1px solid var(--line);padding-top:24px;font-size:clamp(24px,3vw,40px);letter-spacing:-.044em;line-height:1.1}
+.doc p,.doc li{font-size:17px;line-height:1.68;color:#c6c5d0}.doc .lead{max-width:none;font-size:20px}.doc p+p{margin-top:14px}
+.doc :is(ol,ul){padding-left:1.4em}.doc li+li{margin-top:12px}.doc li::marker{color:#ff9871}.doc .link,.doc a{display:inline;white-space:normal;color:#ffc2a8;text-decoration:underline;text-underline-offset:4px}
+.doc #request{scroll-margin-top:26px}.doc #request:target{color:#ffad84}.model-details{margin-top:45px}
+.details-hint,.models__row--head{display:none}.models__row{padding:18px 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px}.models__row small{display:block;color:var(--muted)}.sha{margin-top:7px;word-break:break-all}
+@media(max-width:600px){.doc h1{font-size:clamp(26px,8vw,40px)}.doc{padding:45px 0}.status{font-size:12px;padding:9px 12px}.doc .lead{font-size:18px}.doc p,.doc li{font-size:16px}.top__row{height:68px}}
+.doc,.section{background:#070b11}.doc .num,.section .num{text-transform:none;letter-spacing:0;color:#c5d6e9}
+.doc h1 em,.section em{color:inherit;font-style:normal}.doc h1,.statement__big{font-weight:480}

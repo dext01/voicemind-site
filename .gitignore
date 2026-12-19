@@ -1,0 +1,8 @@
+
+node_modules/
+output/playwright/
+.leads/
+__pycache__/
+*.pyc
+.env
+_site/

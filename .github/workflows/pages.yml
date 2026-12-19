@@ -25,13 +25,8 @@ jobs:
 
       - uses: actions/configure-pages@v5
 
-      # Публикуем только файлы сайта, без DEPLOY.md и служебных папок
-      - name: Collect site files
-        run: |
-          mkdir -p _site
-          cp -r index.html 404.html pilot.html privacy.html CNAME robots.txt sitemap.xml favicon.ico favicon.svg assets _site/
-          # Пилотный APK и latest.json (scripts/build-pilot.sh в репозитории приложения)
-          if [ -d download ]; then cp -r download _site/; fi
+      - name: Collect public site files
+        run: sh scripts/build-pages.sh
 
       - uses: actions/upload-pages-artifact@v3
         with:

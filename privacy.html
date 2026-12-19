@@ -5,23 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Конфиденциальность — VoiceMind</title>
   <meta name="description" content="Какие данные обрабатывает VoiceMind: записи и текст остаются на телефоне.">
-  <meta name="theme-color" content="#f6f5f0">
+  <meta name="theme-color" content="#090a10">
   <link rel="canonical" href="https://voice-mind.ru/privacy.html">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="stylesheet" href="/assets/fonts.css?v=4">
-  <link rel="stylesheet" href="/assets/landing.css?v=1">
-  <link rel="stylesheet" href="/assets/documents.css?v=1">
+  <link rel="stylesheet" href="/assets/voice.css?v=8">
+  <link rel="stylesheet" href="/assets/pages.css?v=8">
 </head>
 <body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 42 42"><path d="M3 18v7m6-12v16m6-21v24m6-14v18m6-26v19m6-24v18m6-10v5" stroke="currentColor" stroke-linecap="round" stroke-width="4.5" fill="none"/></symbol>
+  <symbol id="arr" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6.4 4.6q0-1.5 1.35-.72l12.3 7.34q1.2.8 0 1.56l-12.3 7.34q-1.35.76-1.35-.72z" stroke="none" fill="currentColor"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.5"/></symbol>
+  <symbol id="turn" viewBox="0 0 24 24"><path d="M8 8c-4 1-6 2.1-6 4s4 4.6 10 4.6 10-2.1 10-4.6-3-3.5-6.7-4.1M5 5l3.5 3L6 11.7"/></symbol>
+</svg>
 <header class="top scrolled">
   <div class="wrap top__row">
-    <a class="brand" href="/" aria-label="VoiceMind, на главную">
-      <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M4 13v6m6-12v18m6-22v26m6-20v14m6-11v8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
-      <span>VoiceMind</span>
-    </a>
-    <a class="status" href="/#download"><i aria-hidden="true"></i>Пилот<span class="status__x">&nbsp;· скачать</span></a>
+    <a class="logo" href="/" aria-label="VoiceMind, на главную"><svg><use href="#mark"/></svg>VoiceMind</a>
+    <a class="status" href="/#order">Оставить заявку</a>
   </div>
 </header>
 
@@ -29,10 +34,15 @@
   <div class="wrap doc__body">
     <p class="num">VoiceMind для Android</p>
     <h1>Конфиденциальность</h1>
-    <p class="lead">Коротко: записи и их текст обрабатываются и хранятся только на вашем телефоне. Мы их не получаем.</p>
-
-    <h2>Автономная версия 4.1.0-grant.30</h2>
-    <p>APK скачивается с GitHub. В приложении отсутствует разрешение на доступ в интернет. Модели поставляются внутри APK, а аудио, расшифровки и ключевые цитаты обрабатываются на устройстве.</p>
+    <p class="lead">В автономной версии VoiceMind звук и текст обрабатываются на вашем телефоне.</p>
+    <h2>Сайт VoiceMind</h2>
+    <p>Сайт ООО «ВОЙСМАЙНД» размещён на GitHub Pages. При открытии страниц браузер обращается к серверам GitHub. Пример расшифровки воспроизводится на устройстве и не запрашивает доступ к микрофону.</p>
+    <h2 id="request">Заявка по электронной почте</h2>
+    <p>Кнопка «Написать о покупке» открывает черновик в почтовом приложении. Вы решаете, что написать и когда отправить письмо. До отправки мы не получаем ваш адрес и текст обращения.</p>
+    <p>ООО «ВОЙСМАЙНД» использует адрес отправителя и сведения из письма для ответа на заявку о покупке. Чтобы отозвать заявку или попросить удалить обращение, напишите на <a href="mailto:helpvoicemind@gmail.com">helpvoicemind@gmail.com</a>. Аудиозаписи, платёжные и паспортные данные для заявки не нужны.</p>
+    <p>Для новостей о продаже мы даём ссылку на канал VoiceMind. При переходе в Telegram действуют правила этого сервиса.</p>
+    <h2>Автономная версия для Android</h2>
+    <p>Модели для распознавания речи входят в приложение. Аудио, расшифровки и ключевые цитаты обрабатываются на телефоне. Вы сами решаете, какие материалы отправить другим людям.</p>
 
     <h2>Пилотная версия 4.0.7</h2>
     <p>Следующие сведения относятся к прежней пилотной версии.</p>
@@ -47,14 +57,14 @@
 
     <h2>Когда приложение выходит в интернет</h2>
     <ul>
-      <li><b>Скачивание моделей</b> — с GitHub (наше зеркало) или Hugging Face. Эти сервисы видят ваш IP-адрес, как при любом скачивании. Содержимое записей не передаётся.</li>
+      <li><b>Получение моделей</b> — с GitHub (наше зеркало) или Hugging Face. Эти сервисы видят ваш IP-адрес, как при любом сетевом запросе. Содержимое записей не передаётся.</li>
       <li><b>Календарь</b> — только если вы сами подключите Яндекс Календарь: приложение читает ваши события с сервера Яндекса, чтобы напоминать о встречах.</li>
       <li><b>YouGile</b> — только если вы сами подключите его и нажмёте «Отправить»: в YouGile уходят выбранные вами задачи и текст протокола.</li>
       <li><b>Аккаунт и подписка</b> — в пилотной версии не используются. Когда появятся, на наш сервер будут уходить только email и статус подписки, без записей.</li>
     </ul>
 
     <h2>Отчёт о проблеме</h2>
-    <p>Отчёт формируется только по нажатию «Сообщить о проблеме» или после вашего согласия, если приложение упало. В нём: модель телефона, версия Android и приложения, объём памяти и свободного места, сведения об ошибке и технический журнал приложения. Записей и текста расшифровок в нём нет. Отправляете его вы сами — через «Поделиться», кому и куда захотите.</p>
+    <p>Отчёт формируется только по нажатию «Сообщить о проблеме» или после вашего согласия, если приложение упало. В нём указаны модель телефона, версия Android и приложения, объём памяти и свободного места, сведения об ошибке и технический журнал приложения. Записей и текста расшифровок в нём нет. Отправляете его вы сами — через «Поделиться», кому и куда захотите.</p>
 
     <h2>Запись других людей</h2>
     <p>Если вы записываете разговор с другими людьми, предупредите их и получите согласие на запись — приложение напоминает об этом перед началом. Ответственность за законность записи лежит на том, кто её ведёт.</p>
@@ -63,17 +73,25 @@
     <p>Удалите запись в приложении или удалите приложение целиком — вместе с ним удалятся все записи и модели. У нас копий нет.</p>
 
     <h2>Контакты</h2>
-    <p>Вопросы о данных и приватности: Telegram-канал <a class="link" href="https://t.me/IVoiceMind">@IVoiceMind</a>.</p>
+    <p>Вопросы о данных и приложении принимаем по адресу <a href="mailto:helpvoicemind@gmail.com">helpvoicemind@gmail.com</a>. Новости проекта публикуем в Telegram-канале <a class="link" href="https://t.me/IVoiceMind">@IVoiceMind</a>.</p>
   </div>
 </main>
 
-<footer class="foot">
-  <div class="wrap foot__row">
-    <span>© 2026 VoiceMind</span>
-    <span class="foot__mid"><a href="/pilot.html">Инструкция</a></span>
-    <a href="/">На главную →</a>
+<footer class="shell foot">
+  <div class="foot-main">
+    <a class="logo" href="/"><svg><use href="#mark"/></svg>VoiceMind</a>
+    <a href="/#app">Приложение</a><a href="/privacy.html">Конфиденциальность</a>
+    <a class="link" href="https://t.me/IVoiceMind">Telegram <svg><use href="#go"/></svg></a>
+    <a href="#" class="up" aria-label="Наверх"><svg><use href="#arr"/></svg></a>
   </div>
-  <div class="wrap"><p class="foot__fund">Проект реализуется при поддержке <a href="https://fasie.ru/">Фонда содействия инновациям</a> в&nbsp;рамках программы «Студенческий стартап».</p></div>
+  <div class="company" id="company"><span>© 2026 ООО «ВОЙСМАЙНД»</span><span>Новосибирск</span><span>ИНН 5404964458</span><span>КПП 540401001</span><span>ОГРН 1265400023404</span></div>
+  <section class="vm-grant" aria-label="Поддержка проекта">
+<div class="vm-grant-marks">
+<a href="https://fasie.ru/"><img src="/assets/img/fsi.svg" alt="Фонд содействия инновациям" width="136" height="66"></a>
+<a href="https://univertechpred.ru/"><img src="/assets/img/univertechpred.svg" alt="Платформа университетского технологического предпринимательства" width="110" height="85"></a>
+</div>
+<p>Проект реализован при поддержке Фонда содействия инновациям в рамках программы «Студенческий стартап» Платформы университетского технологического предпринимательства федерального проекта «Технологии», входящего в состав национального проекта «Эффективная и конкурентная экономика»</p>
+</section>
 </footer>
 </body>
 </html>
